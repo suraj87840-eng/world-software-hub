@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>World - Official Software Suite</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* --- General Reset --- */
+        * { box-sizing: border-box; }
+
+        /* --- Animated Gradient Body --- */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            color: #e2e8f0;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            
+            /* Gradient Magic Starts Here */
+            background: linear-gradient(63deg, #cfc2b8, #6c97f8, #493deb, #7b9df8);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+        }
+
+        /* Animation Keyframes */
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* --- Header --- */
+        header {
+            background: rgba(15, 23, 42, 0.6); /* Semi-transparent */
+            backdrop-filter: blur(5px);
+            padding: 40px 20px;
+            text-align: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        h1 {
+            font-size: 3.5rem;
+            margin: 0;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            background: -webkit-linear-gradient(#a5b4fc, #c084fc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 0 10px rgba(192, 132, 252, 0.3));
+        }
+
+        p.tagline {
+            font-size: 1.2rem;
+            color: #cbd5e1;
+            margin-top: 10px;
+        }
+
+        /* --- Main Container --- */
+        .container {
+            max-width: 1000px;
+            margin: 30px auto 50px auto; 
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            z-index: 2;
+        }
+
+        /* --- Glass Card Design --- */
+        .software-card {
+            background: rgba(30, 41, 59, 0.6); /* More transparent for glass effect */
+            backdrop-filter: blur(12px); /* Blur effect behind card */
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1); /* Subtle border */
+            border-radius: 16px;
+            padding: 25px;
+            display: flex; 
+            align-items: center; 
+            justify-content: space-between;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+        }
+
+        .software-card:hover {
+            transform: translateY(-5px) scale(1.01);
+            border-color: rgba(99, 102, 241, 0.5);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            background: rgba(30, 41, 59, 0.8);
+        }
+
+        /* Left side: Icon */
+        .card-icon-wrapper {
+            flex-shrink: 0;
+            width: 70px;
+            height: 70px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 25px;
+            font-size: 32px;
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.2);
+        }
+
+        /* Middle: Text Content */
+        .card-content {
+            flex-grow: 1;
+            text-align: left; 
+            padding-right: 20px;
+        }
+
+        .card-content h2 {
+            margin: 0 0 8px 0;
+            font-size: 1.5rem;
+            color: #fff;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .card-content p {
+            margin: 0;
+            font-size: 0.95rem;
+            color: #e2e8f0;
+            line-height: 1.5;
+        }
+
+        /* Right side: Action Area */
+        .card-action {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end; 
+            min-width: 140px;
+        }
+
+        /* Glowing Button */
+        .download-btn {
+            background: linear-gradient(90deg, #4f46e5, #6366f1);
+            color: white;
+            padding: 12px 28px;
+            font-size: 1rem;
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: 50px; 
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 0 15px rgba(79, 70, 229, 0.4);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .download-btn:hover {
+            background: linear-gradient(90deg, #4338ca, #4f46e5);
+            transform: translateY(-2px);
+            box-shadow: 0 0 25px rgba(99, 102, 241, 0.6);
+        }
+
+        /* Icon Colors */
+        .variant-dating .card-icon-wrapper { color: #fb7185; }
+        .variant-study .card-icon-wrapper { color: #38bdf8; }
+        .variant-health .card-icon-wrapper { color: #4ade80; }
+        .variant-blocker .card-icon-wrapper { color: #fbbf24; }
+
+        .meta-info {
+            margin-top: 10px;
+            font-size: 0.75rem;
+            color: #94a3b8;
+            text-align: right;
+            font-weight: 500;
+        }
+
+        /* --- Footer --- */
+        footer {
+            margin-top: auto;
+            padding: 30px;
+            background: rgba(2, 6, 23, 0.8);
+            text-align: center;
+            color: #64748b;
+            font-size: 0.9rem;
+            backdrop-filter: blur(5px);
+        }
+
+        /* --- Mobile Responsiveness --- */
+        @media (max-width: 768px) {
+            .software-card {
+                flex-direction: column;
+                text-align: center;
+                padding: 30px 20px;
+            }
+            .card-icon-wrapper {
+                margin: 0 auto 20px auto;
+            }
+            .card-content {
+                text-align: center;
+                padding-right: 0;
+                margin-bottom: 25px;
+            }
+            .card-action {
+                align-items: center;
+                width: 100%;
+            }
+            .download-btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>World Hub</h1>
+        <p class="tagline">Premium Software Collection</p>
+    </header>
+
+    <div class="container">
+        
+        <div class="software-card variant-dating">
+            <div class="card-icon-wrapper">
+                <i class="fas fa-heart"></i>
+            </div>
+            <div class="card-content">
+                <h2>World Dating</h2>
+                <p>Naye connections banayein. Secure aur private chatting features ke saath.</p>
+            </div>
+            <div class="card-action">
+                <a href="files/dating.apk" class="download-btn">
+                    <i class="fas fa-download"></i> Get App
+                </a>
+                <div class="meta-info">v2.1 • 45 MB</div>
+            </div>
+        </div>
+
+        <div class="software-card variant-study">
+            <div class="card-icon-wrapper">
+                <i class="fas fa-book-open"></i>
+            </div>
+            <div class="card-content">
+                <h2>World Study</h2>
+                <p>Students ke liye optimized tools. Notes, PDF reader aur focus mode.</p>
+            </div>
+            <div class="card-action">
+                <a href="files/study.apk" class="download-btn">
+                    <i class="fas fa-download"></i> Get App
+                </a>
+                <div class="meta-info">v1.5 • 12 MB</div>
+            </div>
+        </div>
+
+        <div class="software-card variant-health">
+            <div class="card-icon-wrapper">
+                <i class="fas fa-heartbeat"></i>
+            </div>
+            <div class="card-content">
+                <h2>World Health</h2>
+                <p>Apni fitness track karein. Diet plans aur workout routines ke saath.</p>
+            </div>
+            <div class="card-action">
+                <a href="files/health.apk" class="download-btn">
+                    <i class="fas fa-download"></i> Get App
+                </a>
+                <div class="meta-info">v3.0 • 85 MB</div>
+            </div>
+        </div>
+
+        <div class="software-card variant-blocker">
+            <div class="card-icon-wrapper">
+                <i class="fas fa-shield-virus"></i>
+            </div>
+            <div class="card-content">
+                <h2>World Porn Blocker</h2>
+                <p>Online content filter. Parivar aur bacchon ke liye surakshit internet.</p>
+            </div>
+            <div class="card-action">
+                <a href="files/blocker.apk" class="download-btn">
+                    <i class="fas fa-download"></i> Get App
+                </a>
+                <div class="meta-info">v1.1 • 8 MB</div>
+            </div>
+        </div>
+
+    </div>
+
+    <footer>
+        &copy; 2026 World Software Inc. <br> Designed for Performance.
+    </footer>
+
+</body>
+</html>
