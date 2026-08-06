@@ -585,28 +585,24 @@
     </footer>
     <!-- Direct Download Stream Handler & Security Script -->
     <script>
-        // Direct Download Trigger Function (Prevents Google Drive Page Redirects)
+        // Direct Download Trigger Function
         function downloadApp(fileId, btnElement) {
             const originalHTML = btnElement.innerHTML;
-            btnElement.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Downloading...';
+            btnElement.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Starting Download...';
             btnElement.style.pointerEvents = 'none';
 
-            let iframe = document.getElementById('direct-download-iframe');
-            if (!iframe) {
-                iframe = document.createElement('iframe');
-                iframe.id = 'direct-download-iframe';
-                iframe.style.display = 'none';
-                document.body.appendChild(iframe);
-            }
+            // Direct download URL bypassing Google Drive preview screen
+            const directUrl = 'https://drive.usercontent.google.com/download?id=' + fileId + '&export=download&confirm=t';
             
-            iframe.src = 'https://drive.google.com/uc?export=download&id=' + fileId + '&confirm=t';
+            // Trigger direct browser download
+            window.location.href = directUrl;
 
             setTimeout(function() {
-                btnElement.innerHTML = '<i class="fas fa-check"></i> Started!';
+                btnElement.innerHTML = '<i class="fas fa-check"></i> Download Started!';
                 setTimeout(function() {
                     btnElement.innerHTML = originalHTML;
                     btnElement.style.pointerEvents = 'auto';
-                }, 2000);
+                }, 3000);
             }, 1200);
         }
 
