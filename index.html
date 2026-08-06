@@ -469,7 +469,7 @@
                 </div>
             </div>
             <div class="card-action">
-                <a href="https://drive.usercontent.google.com/download?id=1IN0UZoZq7asACgygISeuRXzSxxm1a2eV&export=download&confirm=t" class="download-btn">
+                <a href="https://drive.google.com/uc?export=download&id=1IN0UZoZq7asACgygISeuRXzSxxm1a2eV&confirm=t" onclick="downloadApp('1IN0UZoZq7asACgygISeuRXzSxxm1a2eV', this); return false;" class="download-btn">
                     <i class="fas fa-download"></i> Get App
                 </a>
             </div>
@@ -488,7 +488,7 @@
                 </div>
             </div>
             <div class="card-action">
-                <a href="https://drive.usercontent.google.com/download?id=1WHGj-cWaZUL-l-bqMM7xAa-kllg8GZse&export=download&confirm=t" class="download-btn">
+                <a href="https://drive.google.com/uc?export=download&id=1WHGj-cWaZUL-l-bqMM7xAa-kllg8GZse&confirm=t" onclick="downloadApp('1WHGj-cWaZUL-l-bqMM7xAa-kllg8GZse', this); return false;" class="download-btn">
                     <i class="fas fa-download"></i> Get App
                 </a>
             </div>
@@ -507,7 +507,7 @@
                 </div>
             </div>
             <div class="card-action">
-                <a href="https://drive.usercontent.google.com/download?id=1w7ocJKm0F0hLVov-wpAPAZQ4Db2S6zJo&export=download&confirm=t" class="download-btn">
+                <a href="https://drive.google.com/uc?export=download&id=1w7ocJKm0F0hLVov-wpAPAZQ4Db2S6zJo&confirm=t" onclick="downloadApp('1w7ocJKm0F0hLVov-wpAPAZQ4Db2S6zJo', this); return false;" class="download-btn">
                     <i class="fas fa-download"></i> Get App
                 </a>
             </div>
@@ -526,7 +526,7 @@
                 </div>
             </div>
             <div class="card-action">
-                <a href="https://drive.usercontent.google.com/download?id=1qwqA3ibKokMrBHp_67KALwoTaNXGbJKd&export=download&confirm=t" class="download-btn">
+                <a href="https://drive.google.com/uc?export=download&id=1qwqA3ibKokMrBHp_67KALwoTaNXGbJKd&confirm=t" onclick="downloadApp('1qwqA3ibKokMrBHp_67KALwoTaNXGbJKd', this); return false;" class="download-btn">
                     <i class="fas fa-download"></i> Get App
                 </a>
             </div>
@@ -583,8 +583,33 @@
             <p class="built-with">Crafted with <i class="fas fa-heart"></i> for Maximum Performance</p>
         </div>
     </footer>
-    <!-- Client Security & Anti-DevTools Protection -->
+    <!-- Direct Download Stream Handler & Security Script -->
     <script>
+        // Direct Download Trigger Function (Prevents Google Drive Page Redirects)
+        function downloadApp(fileId, btnElement) {
+            const originalHTML = btnElement.innerHTML;
+            btnElement.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Downloading...';
+            btnElement.style.pointerEvents = 'none';
+
+            let iframe = document.getElementById('direct-download-iframe');
+            if (!iframe) {
+                iframe = document.createElement('iframe');
+                iframe.id = 'direct-download-iframe';
+                iframe.style.display = 'none';
+                document.body.appendChild(iframe);
+            }
+            
+            iframe.src = 'https://drive.google.com/uc?export=download&id=' + fileId + '&confirm=t';
+
+            setTimeout(function() {
+                btnElement.innerHTML = '<i class="fas fa-check"></i> Started!';
+                setTimeout(function() {
+                    btnElement.innerHTML = originalHTML;
+                    btnElement.style.pointerEvents = 'auto';
+                }, 2000);
+            }, 1200);
+        }
+
         // Disable Right-Click Context Menu
         document.addEventListener('contextmenu', function(e) {
             e.preventDefault();
