@@ -1,248 +1,452 @@
 <!DOCTYPE html>
 <html lang="hi">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self' https: data: 'unsafe-inline';">
     <title>World - Official Software Suite</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts & Font Awesome -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌐</text></svg>">
     <style>
-        /* --- General Reset --- */
+        /* --- General Reset & Typography --- */
         * {
             box-sizing: border-box;
-        }
-
-        /* --- Animated Gradient Body --- */
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             margin: 0;
             padding: 0;
-            color: #e2e8f0;
-            display: flex;
-            flex-direction: column;
-            min-height: 100vh;
-
-            /* Gradient Magic Starts Here */
-            background: linear-gradient(63deg, #cfc2b8, #6c97f8, #493deb, #7b9df8);
-            background-size: 400% 400%;
-            animation: gradientBG 15s ease infinite;
         }
 
-        /* Animation Keyframes */
+        body {
+            font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
+            color: #f1f5f9;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background: linear-gradient(135deg, #0f172a, #1e1b4b, #0f172a, #1e293b);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            user-select: none;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+        }
+
         @keyframes gradientBG {
-            0% {
-                background-position: 0% 50%;
-            }
-
-            50% {
-                background-position: 100% 50%;
-            }
-
-            100% {
-                background-position: 0% 50%;
-            }
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
         }
 
         /* --- Header --- */
         header {
-            background: rgba(15, 23, 42, 0.6);
-            /* Semi-transparent */
-            backdrop-filter: blur(5px);
-            padding: 40px 20px;
-            text-align: center;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-            position: relative;
-            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+            height: 70px;
+            background: rgba(15, 23, 42, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            padding: 8px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 4px 25px rgba(0, 0, 0, 0.4);
+            position: sticky;
+            top: 0;
+            z-index: 100;
         }
 
         h1 {
-            font-size: 3.5rem;
-            margin: 0;
+            font-size: 1.65rem;
             font-weight: 800;
             text-transform: uppercase;
             letter-spacing: 2px;
-            background: -webkit-linear-gradient(#a5b4fc, #c084fc);
+            line-height: 1.1;
+            margin: 0;
+            background: linear-gradient(90deg, #ff0000, #ff7300, #fffb00, #48ff00, #00ffd5, #002bf7, #7a00ff, #ff00c8, #ff0000);
+            background-size: 400% 400%;
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
-            filter: drop-shadow(0 0 10px rgba(192, 132, 252, 0.3));
+            animation: rgbGlow 5s linear infinite;
+        }
+
+        @keyframes rgbGlow {
+            0% {
+                background-position: 0% 50%;
+                filter: drop-shadow(0 0 10px rgba(255, 0, 85, 0.7));
+            }
+            50% {
+                background-position: 100% 50%;
+                filter: drop-shadow(0 0 10px rgba(0, 225, 255, 0.7));
+            }
+            100% {
+                background-position: 0% 50%;
+                filter: drop-shadow(0 0 10px rgba(255, 0, 85, 0.7));
+            }
         }
 
         p.tagline {
-            font-size: 1.2rem;
-            color: #cbd5e1;
-            margin-top: 10px;
+            font-size: 0.72rem;
+            color: #94a3b8;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-top: 3px;
+            opacity: 0.85;
         }
 
-        /* --- Main Container --- */
+        /* --- Main Container (Grid Layout) --- */
         .container {
-            max-width: 1000px;
-            margin: 30px auto 50px auto;
-            padding: 20px;
-            display: flex;
-            flex-direction: column;
-            gap: 20px;
+            max-width: 1150px;
+            margin: 40px auto 60px auto;
+            padding: 0 20px;
+            width: 100%;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 28px;
             z-index: 2;
         }
 
-        /* --- Glass Card Design --- */
+        /* --- Modern Glass Card Design --- */
         .software-card {
-            background: rgba(30, 41, 59, 0.6);
-            /* More transparent for glass effect */
-            backdrop-filter: blur(12px);
-            /* Blur effect behind card */
-            -webkit-backdrop-filter: blur(12px);
+            background: rgba(30, 41, 59, 0.55);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
             border: 1px solid rgba(255, 255, 255, 0.1);
-            /* Subtle border */
-            border-radius: 16px;
-            padding: 25px;
+            border-radius: 20px;
+            padding: 32px 24px;
             display: flex;
+            flex-direction: column;
             align-items: center;
-            justify-content: space-between;
-            transition: all 0.3s ease;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+        }
+
+        .software-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: currentColor;
+            opacity: 0.8;
         }
 
         .software-card:hover {
-            transform: translateY(-5px) scale(1.01);
-            border-color: rgba(99, 102, 241, 0.5);
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            transform: translateY(-8px);
             background: rgba(30, 41, 59, 0.8);
         }
 
-        /* Left side: Icon */
+        /* Card Colors & Theme Shadows */
+        .variant-dating { color: #fb7185; border-color: rgba(251, 113, 133, 0.25); }
+        .variant-study { color: #38bdf8; border-color: rgba(56, 189, 248, 0.25); }
+        .variant-health { color: #4ade80; border-color: rgba(74, 222, 128, 0.25); }
+        .variant-blocker { color: #fbbf24; border-color: rgba(251, 191, 36, 0.25); }
+
+        .variant-dating:hover { border-color: rgba(251, 113, 133, 0.6); box-shadow: 0 20px 40px -10px rgba(251, 113, 133, 0.25); }
+        .variant-study:hover { border-color: rgba(56, 189, 248, 0.6); box-shadow: 0 20px 40px -10px rgba(56, 189, 248, 0.25); }
+        .variant-health:hover { border-color: rgba(74, 222, 128, 0.6); box-shadow: 0 20px 40px -10px rgba(74, 222, 128, 0.25); }
+        .variant-blocker:hover { border-color: rgba(251, 191, 36, 0.6); box-shadow: 0 20px 40px -10px rgba(251, 191, 36, 0.25); }
+
+        /* Card Icon Box */
         .card-icon-wrapper {
-            flex-shrink: 0;
-            width: 70px;
-            height: 70px;
+            width: 80px;
+            height: 80px;
+            border-radius: 20px;
             background: rgba(255, 255, 255, 0.05);
-            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
             display: flex;
             align-items: center;
             justify-content: center;
-            margin-right: 25px;
-            font-size: 32px;
-            box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.2);
+            font-size: 36px;
+            margin-bottom: 22px;
+            transition: transform 0.4s ease;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
         }
 
-        /* Middle: Text Content */
+        .software-card:hover .card-icon-wrapper {
+            transform: scale(1.12) rotate(4deg);
+        }
+
+        /* Card Text Content */
         .card-content {
             flex-grow: 1;
-            text-align: left;
-            padding-right: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 24px;
+            width: 100%;
         }
 
         .card-content h2 {
-            margin: 0 0 8px 0;
             font-size: 1.5rem;
-            color: #fff;
-            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 10px;
         }
 
         .card-content p {
-            margin: 0;
-            font-size: 0.95rem;
-            color: #e2e8f0;
-            line-height: 1.5;
+            font-size: 0.92rem;
+            color: #cbd5e1;
+            line-height: 1.55;
+            margin-bottom: 18px;
         }
 
-        /* Right side: Action Area */
-        .card-action {
+        /* Badges for Meta Info */
+        .meta-badges {
             display: flex;
-            flex-direction: column;
-            align-items: flex-end;
-            min-width: 140px;
+            gap: 8px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: auto;
         }
 
-        /* Glowing Button */
-        .download-btn {
-            background: linear-gradient(90deg, #4f46e5, #6366f1);
-            color: white;
-            padding: 12px 28px;
-            font-size: 1rem;
+        .badge {
+            font-size: 0.78rem;
             font-weight: 600;
+            padding: 5px 12px;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.08);
+            color: #94a3b8;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        /* Action Area & Buttons */
+        .card-action {
+            width: 100%;
+            margin-top: auto;
+        }
+
+        .download-btn {
+            width: 100%;
+            padding: 13px 20px;
+            font-size: 1rem;
+            font-weight: 700;
             text-decoration: none;
-            border-radius: 50px;
-            transition: all 0.3s;
+            border-radius: 12px;
             display: inline-flex;
             align-items: center;
-            gap: 8px;
-            box-shadow: 0 0 15px rgba(79, 70, 229, 0.4);
-            border: 1px solid rgba(255, 255, 255, 0.1);
+            justify-content: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+            color: #ffffff;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
+        }
+
+        .variant-dating .download-btn {
+            background: linear-gradient(135deg, #f43f5e, #e11d48);
+        }
+        .variant-study .download-btn {
+            background: linear-gradient(135deg, #0284c7, #2563eb);
+        }
+        .variant-health .download-btn {
+            background: linear-gradient(135deg, #10b981, #059669);
+        }
+        .variant-blocker .download-btn {
+            background: linear-gradient(135deg, #f59e0b, #d97706);
         }
 
         .download-btn:hover {
-            background: linear-gradient(90deg, #4338ca, #4f46e5);
             transform: translateY(-2px);
-            box-shadow: 0 0 25px rgba(99, 102, 241, 0.6);
+            filter: brightness(1.15);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
         }
 
-        /* Icon Colors */
-        .variant-dating .card-icon-wrapper {
-            color: #fb7185;
-        }
-
-        .variant-study .card-icon-wrapper {
-            color: #38bdf8;
-        }
-
-        .variant-health .card-icon-wrapper {
-            color: #4ade80;
-        }
-
-        .variant-blocker .card-icon-wrapper {
-            color: #fbbf24;
-        }
-
-        .meta-info {
-            margin-top: 10px;
-            font-size: 0.75rem;
-            color: #94a3b8;
-            text-align: right;
-            font-weight: 500;
-        }
-
-        /* --- Footer --- */
+        /* --- Stylish Modern Footer --- */
         footer {
             margin-top: auto;
-            padding: 30px;
-            background: rgba(2, 6, 23, 0.8);
-            text-align: center;
-            color: #64748b;
+            background: rgba(15, 23, 42, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            color: #94a3b8;
             font-size: 0.9rem;
-            backdrop-filter: blur(5px);
+            position: relative;
+            z-index: 10;
         }
 
-        /* --- Mobile Responsiveness --- */
+        .footer-container {
+            max-width: 1150px;
+            margin: 0 auto;
+            padding: 50px 25px 35px 25px;
+            display: grid;
+            grid-template-columns: 1.4fr 1fr;
+            gap: 40px;
+        }
+
+        .footer-brand {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .footer-logo {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: #ffffff;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            letter-spacing: 0.5px;
+        }
+
+        .footer-logo i {
+            color: #818cf8;
+            font-size: 1.5rem;
+        }
+
+        .footer-desc {
+            font-size: 0.92rem;
+            color: #cbd5e1;
+            line-height: 1.6;
+            max-width: 440px;
+        }
+
+        /* Social Icons */
+        .social-links {
+            display: flex;
+            gap: 14px;
+            margin-top: 8px;
+        }
+
+        .social-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #cbd5e1;
+            font-size: 1.25rem;
+            text-decoration: none;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .social-icon.instagram:hover {
+            background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%,#d6249f 60%,#285AEB 90%);
+            color: #ffffff;
+            border-color: transparent;
+            transform: translateY(-4px) scale(1.08);
+            box-shadow: 0 10px 20px rgba(214, 36, 159, 0.4);
+        }
+
+        .social-icon.twitter:hover {
+            background: #000000;
+            color: #ffffff;
+            border-color: rgba(255,255,255,0.3);
+            transform: translateY(-4px) scale(1.08);
+            box-shadow: 0 10px 20px rgba(255, 255, 255, 0.2);
+        }
+
+        .social-icon.github:hover {
+            background: #24292e;
+            color: #ffffff;
+            border-color: rgba(255,255,255,0.3);
+            transform: translateY(-4px) scale(1.08);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+        }
+
+        .social-icon.telegram:hover {
+            background: #0088cc;
+            color: #ffffff;
+            border-color: transparent;
+            transform: translateY(-4px) scale(1.08);
+            box-shadow: 0 10px 20px rgba(0, 136, 204, 0.4);
+        }
+
+        /* Footer Links Groups */
+        .footer-links-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        .footer-column {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .footer-column h4 {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 6px;
+        }
+
+        .footer-column a {
+            color: #94a3b8;
+            text-decoration: none;
+            font-size: 0.88rem;
+            transition: all 0.25s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .footer-column a i {
+            font-size: 0.75rem;
+            opacity: 0.6;
+            transition: transform 0.25s ease;
+        }
+
+        .footer-column a:hover {
+            color: #818cf8;
+            transform: translateX(4px);
+        }
+
+        .footer-column a:hover i {
+            opacity: 1;
+            transform: translateX(2px);
+        }
+
+        /* Footer Bottom */
+        .footer-bottom {
+            max-width: 1150px;
+            margin: 0 auto;
+            padding: 22px 25px;
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.83rem;
+            color: #64748b;
+        }
+
+        .footer-bottom span {
+            color: #cbd5e1;
+            font-weight: 600;
+        }
+
+        .footer-bottom i {
+            color: #f43f5e;
+            margin: 0 2px;
+        }
+
         @media (max-width: 768px) {
-            .software-card {
+            .container {
+                grid-template-columns: 1fr;
+            }
+            .footer-container {
+                grid-template-columns: 1fr;
+                gap: 35px;
+            }
+            .footer-bottom {
                 flex-direction: column;
+                gap: 10px;
                 text-align: center;
-                padding: 30px 20px;
-            }
-
-            .card-icon-wrapper {
-                margin: 0 auto 20px auto;
-            }
-
-            .card-content {
-                text-align: center;
-                padding-right: 0;
-                margin-bottom: 25px;
-            }
-
-            .card-action {
-                align-items: center;
-                width: 100%;
-            }
-
-            .download-btn {
-                width: 100%;
-                justify-content: center;
             }
         }
     </style>
 </head>
-
 <body>
 
     <header>
@@ -251,81 +455,186 @@
     </header>
 
     <div class="container">
-
-        <div class="software-card variant-dating">
+        
+        <div id="dating" class="software-card variant-dating">
             <div class="card-icon-wrapper">
                 <i class="fas fa-heart"></i>
             </div>
             <div class="card-content">
                 <h2>World Dating</h2>
                 <p>Naye connections banayein. Secure aur private chatting features ke saath.</p>
+                <div class="meta-badges">
+                    <span class="badge"><i class="fas fa-code-branch"></i> v2.1</span>
+                    <span class="badge"><i class="fas fa-hdd"></i> 86 MB</span>
+                </div>
             </div>
             <div class="card-action">
-                <a href="https://drive.google.com/file/d/1IN0UZoZq7asACgygISeuRXzSxxm1a2eV/view?usp=sharing"
-                    class="download-btn">
+                <a href="https://drive.usercontent.google.com/download?id=1IN0UZoZq7asACgygISeuRXzSxxm1a2eV&export=download&confirm=t" class="download-btn">
                     <i class="fas fa-download"></i> Get App
                 </a>
-                <div class="meta-info">v2.1 • 86 MB</div>
             </div>
         </div>
 
-        <div class="software-card variant-study">
+        <div id="study" class="software-card variant-study">
             <div class="card-icon-wrapper">
                 <i class="fas fa-book-open"></i>
             </div>
             <div class="card-content">
                 <h2>World Study</h2>
                 <p>Students ke liye optimized tools. Notes, PDF reader aur focus mode.</p>
+                <div class="meta-badges">
+                    <span class="badge"><i class="fas fa-code-branch"></i> v1.5</span>
+                    <span class="badge"><i class="fas fa-hdd"></i> 111 MB</span>
+                </div>
             </div>
             <div class="card-action">
-                <a href="https://drive.google.com/file/d/1WHGj-cWaZUL-l-bqMM7xAa-kllg8GZse/view?usp=sharing"
-                    class="download-btn">
+                <a href="https://drive.usercontent.google.com/download?id=1WHGj-cWaZUL-l-bqMM7xAa-kllg8GZse&export=download&confirm=t" class="download-btn">
                     <i class="fas fa-download"></i> Get App
                 </a>
-                <div class="meta-info">v1.5 • 111 MB</div>
             </div>
         </div>
 
-        <div class="software-card variant-health">
+        <div id="health" class="software-card variant-health">
             <div class="card-icon-wrapper">
                 <i class="fas fa-heartbeat"></i>
             </div>
             <div class="card-content">
                 <h2>World Health</h2>
                 <p>Apni fitness track karein. Diet plans aur workout routines ke saath.</p>
+                <div class="meta-badges">
+                    <span class="badge"><i class="fas fa-code-branch"></i> v3.0</span>
+                    <span class="badge"><i class="fas fa-hdd"></i> 277 MB</span>
+                </div>
             </div>
             <div class="card-action">
-                <a href="https://drive.google.com/file/d/1w7ocJKm0F0hLVov-wpAPAZQ4Db2S6zJo/view?usp=sharing"
-                    class="download-btn">
+                <a href="https://drive.usercontent.google.com/download?id=1w7ocJKm0F0hLVov-wpAPAZQ4Db2S6zJo&export=download&confirm=t" class="download-btn">
                     <i class="fas fa-download"></i> Get App
                 </a>
-                <div class="meta-info">v3.0 • 277 MB</div>
             </div>
         </div>
 
-        <div class="software-card variant-blocker">
+        <div id="blocker" class="software-card variant-blocker">
             <div class="card-icon-wrapper">
                 <i class="fas fa-shield-virus"></i>
             </div>
             <div class="card-content">
                 <h2>World Porn Blocker</h2>
                 <p>Online content filter. Parivar aur bacchon ke liye surakshit internet.</p>
+                <div class="meta-badges">
+                    <span class="badge"><i class="fas fa-code-branch"></i> v1.1</span>
+                    <span class="badge"><i class="fas fa-hdd"></i> 35 MB</span>
+                </div>
             </div>
             <div class="card-action">
-                <a href="https://drive.google.com/file/d/1qwqA3ibKokMrBHp_67KALwoTaNXGbJKd/view?usp=sharing"
-                    class="download-btn">
+                <a href="https://drive.usercontent.google.com/download?id=1qwqA3ibKokMrBHp_67KALwoTaNXGbJKd&export=download&confirm=t" class="download-btn">
                     <i class="fas fa-download"></i> Get App
                 </a>
-                <div class="meta-info">v1.1 • 35 MB</div>
             </div>
         </div>
 
     </div>
 
     <footer>
-        &copy; 2026 World Software Inc. <br> Designed for Performance.
+        <div class="footer-container">
+            <div class="footer-brand">
+                <div class="footer-logo">
+                    <i class="fas fa-cubes"></i> World Software Inc.
+                </div>
+                <p class="footer-desc">
+                    Empowering digital productivity & safety with next-generation high-performance software applications.
+                </p>
+                <div class="social-links">
+                    <a href="https://instagram.com" target="_blank" rel="noopener" class="social-icon instagram" title="Follow us on Instagram">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="https://twitter.com" target="_blank" rel="noopener" class="social-icon twitter" title="Twitter">
+                        <i class="fab fa-twitter"></i>
+                    </a>
+                    <a href="https://github.com" target="_blank" rel="noopener" class="social-icon github" title="GitHub Repository">
+                        <i class="fab fa-github"></i>
+                    </a>
+                    <a href="https://t.me" target="_blank" rel="noopener" class="social-icon telegram" title="Telegram Channel">
+                        <i class="fab fa-telegram-plane"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="footer-links-group">
+                <div class="footer-column">
+                    <h4>Software Suite</h4>
+                    <a href="#dating"><i class="fas fa-angle-right"></i> World Dating</a>
+                    <a href="#study"><i class="fas fa-angle-right"></i> World Study</a>
+                    <a href="#health"><i class="fas fa-angle-right"></i> World Health</a>
+                    <a href="#blocker"><i class="fas fa-angle-right"></i> World Blocker</a>
+                </div>
+
+                <div class="footer-column">
+                    <h4>Company & Legal</h4>
+                    <a href="#"><i class="fas fa-shield-alt"></i> Privacy Policy</a>
+                    <a href="#"><i class="fas fa-file-contract"></i> Terms of Service</a>
+                    <a href="#"><i class="fas fa-envelope"></i> Contact Support</a>
+                    <a href="#"><i class="fas fa-info-circle"></i> About Company</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 <span>World Software Inc.</span> All rights reserved.</p>
+            <p class="built-with">Crafted with <i class="fas fa-heart"></i> for Maximum Performance</p>
+        </div>
     </footer>
 
-</body>
+    <!-- Client Security & Anti-DevTools Protection -->
+    <script>
+        // Disable Right-Click Context Menu
+        document.addEventListener('contextmenu', function(e) {
+            e.preventDefault();
+            return false;
+        });
 
+        // Block DevTools & Inspect Element Shortcuts
+        document.addEventListener('keydown', function(e) {
+            // F12
+            if (e.key === 'F12' || e.keyCode === 123) {
+                e.preventDefault();
+                return false;
+            }
+            // Ctrl+Shift+I, Ctrl+Shift+J, Ctrl+Shift+C
+            if (e.ctrlKey && e.shiftKey && (e.key === 'I' || e.key === 'i' || e.key === 'J' || e.key === 'j' || e.key === 'C' || e.key === 'c')) {
+                e.preventDefault();
+                return false;
+            }
+            // Ctrl+U (View Source), Ctrl+S (Save Page)
+            if (e.ctrlKey && (e.key === 'u' || e.key === 'U' || e.key === 's' || e.key === 'S')) {
+                e.preventDefault();
+                return false;
+            }
+        });
+
+        // Disable Text Selection & Dragging
+        document.addEventListener('selectstart', function(e) { e.preventDefault(); });
+        document.addEventListener('dragstart', function(e) { e.preventDefault(); });
+
+        // Override Console Output Functions
+        (function() {
+            var noop = function() {};
+            window.console.log = noop;
+            window.console.warn = noop;
+            window.console.error = noop;
+            window.console.info = noop;
+            window.console.debug = noop;
+            window.console.clear = noop;
+        })();
+
+        // Anti-Debugging Trap (Continuous Debugger Pause)
+        setInterval(function() {
+            (function(a) {
+                return (function(a) {
+                    return (Function('debugger')());
+                })(a);
+            })();
+        }, 100);
+    </script>
+
+</body>
 </html>
