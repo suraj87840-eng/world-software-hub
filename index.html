@@ -68,6 +68,7 @@
             background: linear-gradient(90deg, #ff0000, #ff7300, #fffb00, #48ff00, #00ffd5, #002bf7, #7a00ff, #ff00c8, #ff0000);
             background-size: 400% 400%;
             -webkit-background-clip: text;
+            background-clip: text;
             -webkit-text-fill-color: transparent;
             animation: rgbGlow 5s linear infinite;
         }
@@ -148,11 +149,19 @@
         .variant-study { color: #38bdf8; border-color: rgba(56, 189, 248, 0.25); }
         .variant-health { color: #4ade80; border-color: rgba(74, 222, 128, 0.25); }
         .variant-blocker { color: #fbbf24; border-color: rgba(251, 191, 36, 0.25); }
+        .variant-editing { color: #c084fc; border-color: rgba(192, 132, 252, 0.25); }
+        .variant-job { color: #2dd4bf; border-color: rgba(45, 212, 191, 0.25); }
+        .variant-skill { color: #fb923c; border-color: rgba(251, 146, 60, 0.25); }
+        .variant-course { color: #818cf8; border-color: rgba(129, 140, 248, 0.25); }
 
         .variant-dating:hover { border-color: rgba(251, 113, 133, 0.6); box-shadow: 0 20px 40px -10px rgba(251, 113, 133, 0.25); }
         .variant-study:hover { border-color: rgba(56, 189, 248, 0.6); box-shadow: 0 20px 40px -10px rgba(56, 189, 248, 0.25); }
         .variant-health:hover { border-color: rgba(74, 222, 128, 0.6); box-shadow: 0 20px 40px -10px rgba(74, 222, 128, 0.25); }
         .variant-blocker:hover { border-color: rgba(251, 191, 36, 0.6); box-shadow: 0 20px 40px -10px rgba(251, 191, 36, 0.25); }
+        .variant-editing:hover { border-color: rgba(192, 132, 252, 0.6); box-shadow: 0 20px 40px -10px rgba(192, 132, 252, 0.25); }
+        .variant-job:hover { border-color: rgba(45, 212, 191, 0.6); box-shadow: 0 20px 40px -10px rgba(45, 212, 191, 0.25); }
+        .variant-skill:hover { border-color: rgba(251, 146, 60, 0.6); box-shadow: 0 20px 40px -10px rgba(251, 146, 60, 0.25); }
+        .variant-course:hover { border-color: rgba(129, 140, 248, 0.6); box-shadow: 0 20px 40px -10px rgba(129, 140, 248, 0.25); }
 
         /* Card Icon Box */
         .card-icon-wrapper {
@@ -250,6 +259,18 @@
         }
         .variant-blocker .download-btn {
             background: linear-gradient(135deg, #f59e0b, #d97706);
+        }
+        .variant-editing .download-btn {
+            background: linear-gradient(135deg, #a855f7, #7e22ce);
+        }
+        .variant-job .download-btn {
+            background: linear-gradient(135deg, #14b8a6, #0d9488);
+        }
+        .variant-skill .download-btn {
+            background: linear-gradient(135deg, #f97316, #ea580c);
+        }
+        .variant-course .download-btn {
+            background: linear-gradient(135deg, #6366f1, #4f46e5);
         }
 
         .download-btn:hover {
@@ -527,6 +548,78 @@
             </div>
             <div class="card-action">
                 <a href="https://drive.usercontent.google.com/download?id=1qwqA3ibKokMrBHp_67KALwoTaNXGbJKd&export=download&confirm=t" class="download-btn">
+                    <i class="fas fa-download"></i> Get App
+                </a>
+            </div>
+        </div>
+
+        <div id="editing" class="software-card variant-editing">
+            <div class="card-icon-wrapper">
+                <i class="fas fa-film"></i>
+            </div>
+            <div class="card-content">
+                <h2>World Editing</h2>
+                <p>Photo aur video editing tools. Pro filters aur fast rendering ke saath.</p>
+                <div class="meta-badges">
+                    <span class="badge"><i class="fas fa-code-branch"></i> v1.0</span>
+                </div>
+            </div>
+            <div class="card-action">
+                <a href="https://drive.usercontent.google.com/download?id=1uekNrugpPlHFiioRJFsMVf_TVRRJpOMV&export=download&confirm=t" class="download-btn">
+                    <i class="fas fa-download"></i> Get App
+                </a>
+            </div>
+        </div>
+
+        <div id="job" class="software-card variant-job">
+            <div class="card-icon-wrapper">
+                <i class="fas fa-briefcase"></i>
+            </div>
+            <div class="card-content">
+                <h2>World Job</h2>
+                <p>Latest job alerts aur career opportunities. Resume builder ke saath.</p>
+                <div class="meta-badges">
+                    <span class="badge"><i class="fas fa-code-branch"></i> v1.0</span>
+                </div>
+            </div>
+            <div class="card-action">
+                <a href="https://drive.usercontent.google.com/download?id=1431SApAz3I1X8OvscrdQAN_gXqAD2Jlw&export=download&confirm=t" class="download-btn">
+                    <i class="fas fa-download"></i> Get App
+                </a>
+            </div>
+        </div>
+
+        <div id="skill" class="software-card variant-skill">
+            <div class="card-icon-wrapper">
+                <i class="fas fa-lightbulb"></i>
+            </div>
+            <div class="card-content">
+                <h2>World Skill</h2>
+                <p>Nayi digital skills seekhein. Practical lessons aur guided practice ke saath.</p>
+                <div class="meta-badges">
+                    <span class="badge"><i class="fas fa-code-branch"></i> v1.0</span>
+                </div>
+            </div>
+            <div class="card-action">
+                <a href="https://drive.usercontent.google.com/download?id=1ocWZ8wc_ZLjZWh1y5CHteidgy1hNH59M&export=download&confirm=t" class="download-btn">
+                    <i class="fas fa-download"></i> Get App
+                </a>
+            </div>
+        </div>
+
+        <div id="course" class="software-card variant-course">
+            <div class="card-icon-wrapper">
+                <i class="fas fa-laptop-code"></i>
+            </div>
+            <div class="card-content">
+                <h2>Computer Course</h2>
+                <p>Basic se advanced computer training. Step-by-step modules aur notes ke saath.</p>
+                <div class="meta-badges">
+                    <span class="badge"><i class="fas fa-code-branch"></i> v1.0</span>
+                </div>
+            </div>
+            <div class="card-action">
+                <a href="https://drive.usercontent.google.com/download?id=1tlUCfz6XYmPu-O3y0kCj8TKxtbF9vdLL&export=download&confirm=t" class="download-btn">
                     <i class="fas fa-download"></i> Get App
                 </a>
             </div>
